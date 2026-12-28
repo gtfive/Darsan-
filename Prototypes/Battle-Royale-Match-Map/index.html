@@ -49,9 +49,11 @@ button.active{background:#174c39;border-color:#4bca84;color:#caffdf}button:activ
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const center=[27.135,81.965], map=L.map('map',{zoomControl:true,preferCanvas:true}).setView(center,14);
-const street=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
-const satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}).addTo(map);
+const center=[27.135,81.965], MAX_MAP_ZOOM=19, map=L.map('map',{zoomControl:true,preferCanvas:true,maxZoom:MAX_MAP_ZOOM,zoomSnap:0.5,zoomDelta:0.5}).setView(center,14);
+const street=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxNativeZoom:19,maxZoom:MAX_MAP_ZOOM,attribution:'© OpenStreetMap contributors'});
+const satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:19,maxZoom:MAX_MAP_ZOOM,attribution:'Imagery © Esri'}).addTo(map);
+// Transparent roads, highways and place labels over satellite imagery (hybrid map).
+const roadOverlay=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:19,maxZoom:MAX_MAP_ZOOM,opacity:0.95,attribution:'Roads & labels © Esri'}).addTo(map);
 const layers={zone:L.layerGroup().addTo(map),enemy:L.layerGroup().addTo(map),team:L.layerGroup().addTo(map),loot:L.layerGroup().addTo(map),cars:L.layerGroup().addTo(map),air:L.layerGroup().addTo(map)};
 function icon(cls,label){return L.divIcon({className:'',html:'<div class="player-marker '+cls+'">'+label+'</div>',iconSize:[26,26],iconAnchor:[13,13]})}
 const me=L.marker([27.135,81.965],{icon:icon('me','V')}).addTo(map).bindTooltip('YOU · VK-01');
@@ -65,8 +67,8 @@ L.circle([27.136,81.966],{radius:1800,color:'#ff626c',weight:1,fillColor:'#ff626
 [[27.138,81.973],[27.129,81.961],[27.143,81.968]].forEach(p=>L.marker(p,{icon:L.divIcon({className:'car-marker',html:'🚙',iconSize:[24,24]})}).addTo(layers.cars).bindTooltip('Vehicle'));
 L.polyline([[27.148,81.945],[27.142,81.954],[27.136,81.965],[27.13,81.976],[27.124,81.985]],{color:'#ffc45c',weight:3,dashArray:'10 8'}).addTo(layers.air).bindTooltip('Aircraft route');
 const toggles=['zone','enemy','team','loot','cars','air'];toggles.forEach(k=>{document.getElementById('btn-'+k).onclick=e=>{const b=e.currentTarget;if(map.hasLayer(layers[k])){map.removeLayer(layers[k]);b.classList.remove('active')}else{map.addLayer(layers[k]);b.classList.add('active')}}});
-document.getElementById('street').onclick=()=>{map.removeLayer(satellite);street.addTo(map);document.getElementById('street').classList.add('active');document.getElementById('sat').classList.remove('active')};
-document.getElementById('sat').onclick=()=>{map.removeLayer(street);satellite.addTo(map);document.getElementById('sat').classList.add('active');document.getElementById('street').classList.remove('active')};
+document.getElementById('street').onclick=()=>{map.removeLayer(satellite);map.removeLayer(roadOverlay);street.addTo(map);document.getElementById('street').classList.add('active');document.getElementById('sat').classList.remove('active')};
+document.getElementById('sat').onclick=()=>{map.removeLayer(street);satellite.addTo(map);roadOverlay.addTo(map);document.getElementById('sat').classList.add('active');document.getElementById('street').classList.remove('active')};
 document.getElementById('btn-center').onclick=()=>map.flyTo(center,16);
 document.getElementById('reset').onclick=()=>map.flyTo(center,14);
 document.getElementById('ping').onclick=()=>{const p=map.getCenter();L.marker(p,{icon:L.divIcon({className:'',html:'<div class="map-label">PING!</div>',iconSize:[55,20]})}).addTo(map).bindTooltip('Squad ping').openTooltip()};
