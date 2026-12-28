@@ -21,9 +21,9 @@ button.active{background:#174b38;border-color:#4bca84;color:#d5ffe4}button:activ
 .player-card{display:flex;align-items:center;gap:8px;padding:7px;background:#17242c;border:1px solid #263b45;border-radius:8px;margin-bottom:5px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px currentColor;flex:none}.player-card small{display:block;color:var(--muted);font-size:10px}.player-card b{font-size:11px}
 .controls{position:absolute;left:10px;top:10px;z-index:500;display:flex;flex-direction:column;gap:6px}.controls button{min-width:112px;text-align:left}
-.layerbar{position:absolute;right:10px;top:10px;z-index:500;display:flex;gap:5px}.layerbar button{padding:8px 10px}
+.view-switch{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:520;display:flex;gap:5px;padding:4px;background:#08131beF;border:1px solid #40545e;border-radius:12px;box-shadow:0 8px 28px #0008}.view-switch button{white-space:nowrap;border-radius:8px}.view-switch button.active{background:linear-gradient(135deg,#176b4b,#164a39);border-color:#63e69a;box-shadow:0 0 18px #3bdb8550}.layerbar{position:absolute;right:10px;top:62px;z-index:500;display:flex;gap:5px}.layerbar button{padding:8px 10px}.main.world-mode .controls,.main.world-mode .side,.main.world-mode .hint{display:none}.main.world-mode .layerbar{top:10px}.main.world-mode .zoom-readout{top:55px}
 .hint{position:absolute;left:10px;bottom:10px;z-index:440;background:#0b171de8;border:1px solid #31434b;border-radius:8px;padding:8px 10px;font-size:10px;color:#d0dce0;max-width:220px;pointer-events:none}
-.zoom-readout{position:absolute;right:10px;top:55px;z-index:450;background:#0b171de8;border:1px solid #31434b;border-radius:7px;padding:6px 8px;font-size:10px;color:#d0dce0}
+.zoom-readout{position:absolute;right:10px;top:108px;z-index:450;background:#0b171de8;border:1px solid #31434b;border-radius:7px;padding:6px 8px;font-size:10px;color:#d0dce0}
 .map-message{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:700;display:none;max-width:85%;padding:10px 14px;border-radius:9px;background:#101c24ed;border:1px solid #6b7d84;text-align:center;font-size:12px;pointer-events:none}
 .action{display:flex;gap:6px}.zone-status{font-size:11px;color:var(--gold)}.bottom button{padding:8px 11px}
 .leaflet-control-attribution{font-size:8px!important;background:#0b111acc!important;color:#c3d0d4!important}.leaflet-control-attribution a{color:#8bc8ff!important}
@@ -33,7 +33,7 @@ button.active{background:#174b38;border-color:#4bca84;color:#d5ffe4}button:activ
 .loot-marker,.car-marker{font-size:19px;filter:drop-shadow(0 2px 3px #000);text-align:center}
 .map-label{background:#101a20dd;border:1px solid #60737a;color:#eaf2f4;padding:3px 6px;border-radius:4px;font-size:9px;font-weight:800;white-space:nowrap}
 .leaflet-tooltip{background:#101a20ee;color:#fff;border:1px solid #53666d;box-shadow:none;font-size:10px}.leaflet-tooltip:before{border-top-color:#53666d}
-@media(max-width:650px){.app{grid-template-rows:49px minmax(0,1fr) 52px}.top{padding:0 8px}.brand{font-size:12px}.sub{display:none}.stats{gap:4px}.stat{padding:5px 6px;font-size:9px}.stat b{font-size:12px}.controls{left:7px;top:7px;gap:5px}.controls button{min-width:98px;padding:7px 8px;font-size:10px}.layerbar{right:7px;top:7px;gap:4px}.layerbar button{padding:7px 8px;font-size:10px}.side{right:7px;bottom:7px;width:158px;max-height:31%;padding:7px}.player-card{padding:5px;margin-bottom:4px}.player-card b{font-size:10px}.player-card small{font-size:9px}.panel-title{font-size:9px;margin-bottom:5px}.kills,.legend{display:none}.hint{left:7px;bottom:7px;max-width:135px;font-size:9px;padding:6px}.zoom-readout{right:7px;top:43px}.bottom{padding:0 7px}.bottom button{padding:7px 8px;font-size:10px}.zone-status{font-size:9px}.action{gap:4px}}
+@media(max-width:650px){.app{grid-template-rows:49px minmax(0,1fr) 52px}.top{padding:0 8px}.brand{font-size:12px}.sub{display:none}.stats{gap:4px}.stat{padding:5px 6px;font-size:9px}.stat b{font-size:12px}.controls{left:7px;top:7px;gap:5px}.view-switch{top:7px;max-width:58%;gap:3px;padding:3px}.view-switch button{font-size:9px;padding:7px 6px;white-space:normal}.layerbar{top:49px;right:7px;gap:4px}.main.world-mode .layerbar{top:7px}.controls button{min-width:98px;padding:7px 8px;font-size:10px}.layerbar{right:7px;top:7px;gap:4px}.layerbar button{padding:7px 8px;font-size:10px}.side{right:7px;bottom:7px;width:158px;max-height:31%;padding:7px}.player-card{padding:5px;margin-bottom:4px}.player-card b{font-size:10px}.player-card small{font-size:9px}.panel-title{font-size:9px;margin-bottom:5px}.kills,.legend{display:none}.hint{left:7px;bottom:7px;max-width:135px;font-size:9px;padding:6px}.zoom-readout{right:7px;top:43px}.bottom{padding:0 7px}.bottom button{padding:7px 8px;font-size:10px}.zone-status{font-size:9px}.action{gap:4px}}
 @media(max-height:480px) and (orientation:landscape){.app{grid-template-rows:42px minmax(0,1fr) 44px}.side{max-height:45%;width:155px}.player-card{padding:4px}.controls{gap:3px}.controls button{padding:5px 7px}.hint{bottom:5px}}
 </style>
 </head>
@@ -45,9 +45,9 @@ button.active{background:#174b38;border-color:#4bca84;color:#d5ffe4}button:activ
 <div class="controls">
 <button id="btn-zone" class="active">◉ Safe Zone</button><button id="btn-enemy" class="active">◎ Enemy Contacts</button><button id="btn-team" class="active">♟ Squad</button><button id="btn-loot" class="active">◇ Loot</button><button id="btn-cars" class="active">▰ Vehicles</button><button id="btn-air" class="active">✈ Flight Path</button><button id="btn-center">⌖ My Location</button>
 </div>
-<div class="layerbar"><button id="street">Street</button><button id="sat" class="active">Satellite + Roads</button></div>
-<div class="zoom-readout" id="zoomReadout">ZOOM 14 / 20</div>
-<div class="hint">REVIEW DEMO · Drag to move · +/- to zoom<br>Markers and match stats are sample data.</div>
+<div class="view-switch" role="group" aria-label="Map view"><button id="worldView">🌐 View World Map</button><button id="battleView" class="active">⚔ View Battle Ground</button></div><div class="layerbar"><button id="street">Street</button><button id="sat" class="active">Satellite + Roads</button></div>
+<div class="zoom-readout" id="zoomReadout">ZOOM 14 / 100</div>
+<div class="hint">WORLD MAP / BATTLE GROUND · Drag to move · +/- to zoom<br>Markers and match stats are sample data.</div>
 <div class="map-message" id="mapMessage" role="status"></div>
 <aside class="side"><div class="panel-title">SQUAD STATUS · 4/4</div>
 <div class="player-card"><i class="dot"></i><div><b>You · VK-01</b><small>HP 100 · Sample position</small></div></div>
@@ -63,7 +63,7 @@ button.active{background:#174b38;border-color:#4bca84;color:#d5ffe4}button:activ
 <script>
 (() => {
 'use strict';
-const CENTER=[27.135,81.965], MIN_ZOOM=3, MAX_ZOOM=20, START_ZOOM=14;
+const CENTER=[27.135,81.965], MIN_ZOOM=2, MAX_ZOOM=100, START_ZOOM=14;
 const map=L.map('map',{zoomControl:true,preferCanvas:true,minZoom:MIN_ZOOM,maxZoom:MAX_ZOOM,zoomSnap:.5,zoomDelta:.5,wheelDebounceTime:40}).setView(CENTER,START_ZOOM);
 const message=document.getElementById('mapMessage');
 let messageTimer;
@@ -80,7 +80,7 @@ const roadLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/service
  maxNativeZoom:19,maxZoom:MAX_ZOOM,opacity:.92,attribution:'Road overlay © Esri'
 });
 let currentMode='satellite',tileErrors=0;
-function watchTiles(layer,label){layer.on('tileerror',()=>{tileErrors++;if(tileErrors===1)showMessage(label+' map tiles are not loading. Check internet or try Street mode.')});layer.on('tileload',()=>{tileErrors=0})}
+function watchTiles(layer,label){layer.on('tileerror',()=>{tileErrors++});layer.on('tileload',()=>{tileErrors=0})}
 watchTiles(streetLayer,'Street');watchTiles(satelliteLayer,'Satellite');watchTiles(roadLayer,'Road overlay');
 satelliteLayer.addTo(map);roadLayer.addTo(map);
 const groups={zone:L.layerGroup().addTo(map),enemy:L.layerGroup().addTo(map),team:L.layerGroup().addTo(map),loot:L.layerGroup().addTo(map),cars:L.layerGroup().addTo(map),air:L.layerGroup().addTo(map)};
@@ -106,10 +106,24 @@ function setMode(mode){
 }
 document.getElementById('street').addEventListener('click',()=>setMode('street'));
 document.getElementById('sat').addEventListener('click',()=>setMode('satellite'));
-document.getElementById('btn-center').addEventListener('click',()=>{map.flyTo(me.getLatLng(),17,{duration:.7});me.openTooltip()});
-document.getElementById('reset').addEventListener('click',()=>map.flyTo(CENTER,START_ZOOM,{duration:.7}));
-document.getElementById('ping').addEventListener('click',()=>{const p=map.getCenter();L.marker(p,{icon:L.divIcon({className:'',html:'<div class="map-label">SQUAD PING</div>',iconSize:[78,22],iconAnchor:[39,11]})}).addTo(map).bindTooltip('Ping location · local demo').openTooltip()});
-document.getElementById('mark').addEventListener('click',()=>{const p=map.getCenter();L.circleMarker(p,{radius:8,color:'#ffc45c',weight:3,fillColor:'#ffc45c',fillOpacity:.35}).addTo(map).bindTooltip('Custom marker · local demo').openTooltip()});
+document.getElementById('btn-center').addEventListener('click',()=>{if(activeView!=='battle')setView('battle');map.flyTo(me.getLatLng(),17,{duration:.7});me.openTooltip()});
+document.getElementById('reset').addEventListener('click',()=>{if(activeView!=='battle')setView('battle');lastBattleCenter=CENTER;lastBattleZoom=START_ZOOM;map.flyTo(CENTER,START_ZOOM,{duration:.7})});
+document.getElementById('ping').addEventListener('click',()=>{if(activeView!=='battle'){showMessage('Switch to Battle Ground to place a squad ping.');return}const p=map.getCenter();L.marker(p,{icon:L.divIcon({className:'',html:'<div class="map-label">SQUAD PING</div>',iconSize:[78,22],iconAnchor:[39,11]})}).addTo(map).bindTooltip('Ping location · local demo').openTooltip()});
+document.getElementById('mark').addEventListener('click',()=>{if(activeView!=='battle'){showMessage('Switch to Battle Ground to place a marker.');return}const p=map.getCenter();L.circleMarker(p,{radius:8,color:'#ffc45c',weight:3,fillColor:'#ffc45c',fillOpacity:.35}).addTo(map).bindTooltip('Custom marker · local demo').openTooltip()});
+const mainNode=document.querySelector('.main');
+const worldButton=document.getElementById('worldView'),battleButton=document.getElementById('battleView');
+let activeView='battle',lastBattleCenter=CENTER,lastBattleZoom=START_ZOOM;
+function setView(view){
+ if(view===activeView)return;
+ if(activeView==='battle'){lastBattleCenter=map.getCenter();lastBattleZoom=map.getZoom()}
+ activeView=view;mainNode.classList.toggle('world-mode',view==='world');
+ worldButton.classList.toggle('active',view==='world');battleButton.classList.toggle('active',view==='battle');
+ if(view==='world'){map.flyTo([22,0],2,{duration:.8});showMessage('WORLD MAP VIEW · Explore geography. Match actions are disabled here.')}
+ else{map.flyTo(lastBattleCenter,lastBattleZoom,{duration:.8});showMessage('BATTLE GROUND · UP DARSHAN · Match map view')}
+ setTimeout(()=>map.invalidateSize(),250);
+}
+worldButton.addEventListener('click',()=>setView('world'));
+battleButton.addEventListener('click',()=>setView('battle'));
 map.on('zoomend',()=>{document.getElementById('zoomReadout').textContent='ZOOM '+map.getZoom().toFixed(1)+' / '+MAX_ZOOM});
 map.on('locationerror',()=>showMessage('Location permission denied or unavailable. You can still explore the map.'));
 map.on('locationfound',e=>{me.setLatLng(e.latlng);map.flyTo(e.latlng,17);showMessage('Your device location is shown on this device only.')});
