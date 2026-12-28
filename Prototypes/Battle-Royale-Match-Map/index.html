@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>UP DARSHAN — Battle Royale Tactical Map Prototype</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#0b1116;--panel:#111b22;--line:#263943;--text:#e8f1f3;--muted:#9bb0b8;--green:#55e08a;--blue:#55b9ff;--red:#ff626c;--gold:#ffc45c}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+.app{height:100dvh;display:grid;grid-template-rows:54px 1fr 58px;background:#091116}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#0d171e;border-bottom:1px solid var(--line);z-index:500}
+.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--green)}.sub{font-size:10px;color:var(--muted);letter-spacing:1px}
+.stats{display:flex;gap:8px}.stat{background:#17252d;border:1px solid #2b404a;border-radius:8px;padding:6px 9px;font-size:11px}.stat b{font-size:14px;margin-left:4px}
+.main{position:relative;min-height:0;display:grid;grid-template-columns:1fr 260px}
+#map{height:100%;width:100%;background:#1d2b2d}
+.side{z-index:400;background:linear-gradient(180deg,#101b22f2,#0c151cf5);border-left:1px solid var(--line);padding:12px;overflow:auto}
+.panel-title{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1.2px;margin:4px 0 10px}
+.player-card{display:flex;align-items:center;gap:9px;padding:9px;background:#17242c;border:1px solid #263b45;border-radius:9px;margin-bottom:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px currentColor}.player-card small{display:block;color:var(--muted);font-size:10px}.player-card b{font-size:12px}
+.kills{margin-top:15px}.feed{font-size:11px;color:#c5d2d7;line-height:1.6;border-bottom:1px solid #20323b;padding:6px 0}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:10px;color:var(--muted)}.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.controls{position:absolute;left:12px;top:12px;z-index:450;display:flex;flex-direction:column;gap:7px}
+button{font:700 11px system-ui;color:#eaf3f5;background:#14232b;border:1px solid #38505a;border-radius:8px;padding:9px 11px;cursor:pointer;box-shadow:0 3px 12px #0005}
+button.active{background:#174c39;border-color:#4bca84;color:#caffdf}button:active{transform:scale(.97)}
+.layerbar{position:absolute;right:12px;top:12px;z-index:450;display:flex;gap:6px}
+.hint{position:absolute;left:12px;bottom:12px;z-index:450;background:#0b171ddd;border:1px solid #31434b;border-radius:8px;padding:8px 10px;font-size:10px;color:#c4d2d6;max-width:230px}
+.bottom{display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#0d171e;border-top:1px solid var(--line);z-index:500}
+.action{display:flex;gap:7px}.zone-status{font-size:11px;color:var(--gold)}.bottom button{padding:8px 12px}
+.leaflet-control-attribution{font-size:8px!important;background:#0b111acc!important;color:#c3d0d4!important}.leaflet-control-attribution a{color:#8bc8ff!important}
+.player-marker{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;border:2px solid white;box-shadow:0 0 0 4px #ffffff22}
+.me{background:#18b96a;color:#04150c}.mate{background:#168ee8;color:white}.enemy{background:#e84650;color:white}
+.map-label{background:#101a20dd;border:1px solid #60737a;color:#eaf2f4;padding:3px 6px;border-radius:4px;font-size:9px;font-weight:800;white-space:nowrap}
+.loot-marker,.car-marker{font-size:18px;filter:drop-shadow(0 2px 3px #000)}
+@media(max-width:720px){.main{grid-template-columns:1fr}.side{position:absolute;right:8px;bottom:8px;width:180px;max-height:36%;border:1px solid #344852;border-radius:10px;background:#0d171eea;padding:9px}.player-card{padding:6px;margin-bottom:4px}.kills,.legend{display:none}.top{padding:0 9px}.stat{padding:5px 6px}.sub{display:none}.brand{font-size:12px}.bottom{padding:0 8px}.bottom button{padding:8px}.hint{bottom:8px;max-width:155px;font-size:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">UP <span>DARSHAN</span></div><div class="sub">BATTLE ROYALE · TACTICAL MAP · DEMO</div></div><div class="stats"><div class="stat">ALIVE <b id="alive">97</b></div><div class="stat">KILLS <b id="kills">2</b></div><div class="stat">PING <b>42ms</b></div></div></header>
+<main class="main"><div id="map"></div>
+<div class="controls">
+<button id="btn-zone" class="active">◉ Safe Zone</button><button id="btn-enemy" class="active">◎ Enemies</button><button id="btn-team" class="active">♟ Team</button><button id="btn-loot" class="active">◇ Loot</button><button id="btn-cars" class="active">▰ Vehicles</button><button id="btn-air" class="active">✈ Air Route</button><button id="btn-center">⌖ My Location</button>
+</div>
+<div class="layerbar"><button id="street">Street</button><button id="sat" class="active">Satellite</button></div>
+<div class="hint">DEMO MATCH · Drag to move map · +/- to zoom<br>Enemy markers appear only as demo-revealed contacts.</div>
+<aside class="side"><div class="panel-title">SQUAD STATUS · 4/4</div><div class="player-card"><i class="dot"></i><div><b>You · VK-01</b><small>HP 100 · Your position</small></div></div><div class="player-card"><i class="dot" style="background:#55b9ff"></i><div><b>RDX Hunter</b><small>HP 86 · 120m NE</small></div></div><div class="player-card"><i class="dot" style="background:#55b9ff"></i><div><b>Shadow UP</b><small>HP 72 · 240m W</small></div></div><div class="player-card"><i class="dot" style="background:#55b9ff"></i><div><b>RajputX</b><small>HP 100 · 310m SE</small></div></div><div class="kills"><div class="panel-title">MATCH ACTIVITY</div><div class="feed">⚔ VK-01 knocked an opponent</div><div class="feed">📍 Teammate marked a location</div><div class="feed">⚠ Safe zone will shrink soon</div></div><div class="legend"><span style="--c:#18b96a">You</span><span style="--c:#168ee8">Teammate</span><span style="--c:#e84650">Enemy contact</span><span style="--c:#ffc45c">Loot</span></div></aside>
+</main>
+<footer class="bottom"><div class="zone-status" id="zoneText">SAFE ZONE · 01:24</div><div class="action"><button id="ping">＋ Ping</button><button id="mark">⚑ Mark</button><button id="reset">Reset View</button></div></footer>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const center=[27.135,81.965], map=L.map('map',{zoomControl:true,preferCanvas:true}).setView(center,14);
+const street=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
+const satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}).addTo(map);
+const layers={zone:L.layerGroup().addTo(map),enemy:L.layerGroup().addTo(map),team:L.layerGroup().addTo(map),loot:L.layerGroup().addTo(map),cars:L.layerGroup().addTo(map),air:L.layerGroup().addTo(map)};
+function icon(cls,label){return L.divIcon({className:'',html:'<div class="player-marker '+cls+'">'+label+'</div>',iconSize:[26,26],iconAnchor:[13,13]})}
+const me=L.marker([27.135,81.965],{icon:icon('me','V')}).addTo(map).bindTooltip('YOU · VK-01');
+const mates=[[[27.1362,81.967],'RDX'],[[27.1338,81.962],'SU'],[[27.1325,81.968],'RX']];
+mates.forEach(([p,n])=>L.marker(p,{icon:icon('mate',n[0])}).addTo(layers.team).bindTooltip(n+' · Squad'));
+const enemies=[[[27.139,81.971],'Enemy contact · 180m'],[[27.129,81.958],'Enemy contact · 420m'],[[27.141,81.954],'Enemy contact · 610m'],[[27.126,81.973],'Enemy contact · 700m']];
+enemies.forEach(([p,n])=>L.marker(p,{icon:icon('enemy','!')}).addTo(layers.enemy).bindTooltip(n));
+const safe=L.circle([27.136,81.966],{radius:1150,color:'#50e58b',weight:2,fillColor:'#38d879',fillOpacity:.08,dashArray:'8 6'}).addTo(layers.zone).bindTooltip('Next safe zone');
+L.circle([27.136,81.966],{radius:1800,color:'#ff626c',weight:1,fillColor:'#ff626c',fillOpacity:.08,dashArray:'5 7'}).addTo(layers.zone).bindTooltip('Danger / outside zone');
+[[27.137,81.959],[27.131,81.97],[27.14,81.963],[27.128,81.966],[27.134,81.955]].forEach(p=>L.marker(p,{icon:L.divIcon({className:'loot-marker',html:'🎒',iconSize:[22,22]})}).addTo(layers.loot).bindTooltip('Loot crate'));
+[[27.138,81.973],[27.129,81.961],[27.143,81.968]].forEach(p=>L.marker(p,{icon:L.divIcon({className:'car-marker',html:'🚙',iconSize:[24,24]})}).addTo(layers.cars).bindTooltip('Vehicle'));
+L.polyline([[27.148,81.945],[27.142,81.954],[27.136,81.965],[27.13,81.976],[27.124,81.985]],{color:'#ffc45c',weight:3,dashArray:'10 8'}).addTo(layers.air).bindTooltip('Aircraft route');
+const toggles=['zone','enemy','team','loot','cars','air'];toggles.forEach(k=>{document.getElementById('btn-'+k).onclick=e=>{const b=e.currentTarget;if(map.hasLayer(layers[k])){map.removeLayer(layers[k]);b.classList.remove('active')}else{map.addLayer(layers[k]);b.classList.add('active')}}});
+document.getElementById('street').onclick=()=>{map.removeLayer(satellite);street.addTo(map);document.getElementById('street').classList.add('active');document.getElementById('sat').classList.remove('active')};
+document.getElementById('sat').onclick=()=>{map.removeLayer(street);satellite.addTo(map);document.getElementById('sat').classList.add('active');document.getElementById('street').classList.remove('active')};
+document.getElementById('btn-center').onclick=()=>map.flyTo(center,16);
+document.getElementById('reset').onclick=()=>map.flyTo(center,14);
+document.getElementById('ping').onclick=()=>{const p=map.getCenter();L.marker(p,{icon:L.divIcon({className:'',html:'<div class="map-label">PING!</div>',iconSize:[55,20]})}).addTo(map).bindTooltip('Squad ping').openTooltip()};
+document.getElementById('mark').onclick=()=>{const p=map.getCenter();L.circleMarker(p,{radius:8,color:'#ffc45c',weight:3,fillOpacity:.5}).addTo(map).bindTooltip('Custom marker').openTooltip()};
+let alive=97;setInterval(()=>{if(alive>12&&Math.random()>.45){alive--;document.getElementById('alive').textContent=alive}const t=84-Math.floor((Date.now()/1000)%84);document.getElementById('zoneText').textContent='SAFE ZONE · 00:'+String(t).padStart(2,'0')},5000);
+</script>
+</body></html>
